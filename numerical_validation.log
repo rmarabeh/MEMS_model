@@ -1,0 +1,116 @@
+               Quantity         Value
+0                 L (m)  2.100000e-04
+1                bw (m)  1.000000e-04
+2                 h (m)  1.500000e-06
+3                g0 (m)  1.180000e-06
+4               A (m^2)  2.100000e-08
+5                E (Pa)  1.690000e+11
+6          rho (kg/m^3)  2.330000e+03
+7         epsilon (F/m)  8.854188e-12
+8               Vdc (V)  8.000000e+00
+9                m (kg)  2.909950e-11
+10             k1 (N/m)  1.018592e+02
+11           k3 (N/m^3)  3.256292e+13
+12             f1 (kHz)  2.977676e+02
+13              ys (nm)  4.534222e+01
+14              gs (um)  1.134658e+00
+15             A1 (N/m)  9.391383e+01
+16           A2 (N/m^2) -6.339682e+06
+17           A3 (N/m^3)  1.990817e+13
+18         c1 (N s/m^2) -7.220706e+01
+19           c0 (N s/m)  1.093872e-05
+20          c0e (N s/m)  7.664690e-06
+21       omega0 (rad/s)  1.796478e+06
+22                   Qe  6.820449e+00
+23  zero damping y (nm)  1.514910e+02
+24       zero damping x  9.355135e-02
+            Quantity         Value
+0            a (1/s)  2.633959e+05
+1        b (1/(m s)) -2.481385e+12
+2        d (1/(m s)) -8.271282e+11
+3          K (1/s^2)  3.227334e+12
+4    a*d (1/(m s^2)) -2.178622e+17
+5  d^2 (1/(m^2 s^2))  6.841411e+23
+6    omega_d (rad/s)  1.791645e+06
+7              gamma  1.466179e-01
+8              delta -5.224151e-01
+q'' + (2.63395919e+05 -2.48138474e+12 q) q' + 3.22733443e+12 q -2.17862204e+17 q^2 + 6.84141136e+23 q^3 = 0
+E(theta) = exp(-0.131697959413 theta)
+C(theta) = cos(1.791644516651 theta)
+S(theta) = sin(1.791644516651 theta)
+y_s = 45.342222390677 nm
+Case 1: H = 1 + (0.001744312077)*(E*C(theta)-1) + (-0.01296739665)*E*S(theta)
+  q(t) = E*(28.36644444*C(theta) + 1.713648997*S(theta))/H nm
+  y(t) = 45.34222239 nm + q(t)
+Case 2: H = 1 + (0.0130603787)*(E*C(theta)-1) + (0.0009600259471)*E*S(theta)
+  q(t) = E*(0*C(theta) + 28.44297658*S(theta))/H nm
+  y(t) = 45.34222239 nm + q(t)
+Case 3: H = 1 + (0.01480469078)*(E*C(theta)-1) + (-0.01200737071)*E*S(theta)
+  q(t) = E*(28.36644444*C(theta) + 30.15662557*S(theta))/H nm
+  y(t) = 45.34222239 nm + q(t)
+   Case     x0   x_s0      q0_nm  ...       N_nm       M_nm         R         S
+0     1  0.025  0.000  28.366444  ...  28.366444   1.713649  0.001744 -0.012967
+1     2  0.000  0.025   0.000000  ...   0.000000  28.442977  0.013060  0.000960
+2     3  0.025  0.025  28.366444  ...  28.366444  30.156626  0.014805 -0.012007
+
+[3 rows x 10 columns]
+All dimensional, dimensionless and explicit numerical expressions agree.
+   Case  max_abs_x  ...  linear_model_nm     min_H
+0     1   0.025000  ...         0.409680  0.986681
+1     2   0.022652  ...         0.386818  0.976573
+2     3   0.034887  ...         0.615855  0.969244
+
+[3 rows x 6 columns]
+    initial_x  max_abs_x      error_nm     min_H
+0       0.005      0.005  8.024569e-08  0.997309
+1       0.010      0.010  1.291716e-06  0.994632
+2       0.015      0.015  6.579447e-06  0.991968
+3       0.020      0.020  2.092200e-05  0.989318
+4       0.025      0.025  5.139292e-05  0.986681
+5       0.030      0.030  1.072235e-04  0.984058
+6       0.035      0.035  1.998700e-04  0.981448
+7       0.040      0.040  3.430941e-04  0.978851
+8       0.045      0.045  5.529977e-04  0.976269
+9       0.050      0.050  8.481165e-04  0.973698
+10      0.055      0.055  1.249484e-03  0.971141
+11      0.060      0.060  1.780761e-03  0.968597
+12      0.065      0.065  2.468296e-03  0.966066
+13      0.070      0.070  3.341044e-03  0.963548
+14      0.075      0.075  4.430823e-03  0.961044
+15      0.080      0.080  5.772341e-03  0.958553
+16      0.085      0.085  7.403590e-03  0.956073
+       e  full_force_nm  ...  numerical_cubic_nm  min_full_damping
+0  0.085       0.007404  ...        7.344186e-11          0.013402
+1  0.100       0.014460  ...        9.430603e-11         -0.010107
+2  0.200       0.264955  ...        4.472332e-10         -0.166831
+3  0.300       1.561486  ...        1.067867e-09         -0.323556
+
+[4 rows x 8 columns]
+Zero damping: y=151.490985 nm; q/gs=0.09355135
+Illustrative variable-stiffness maximum sampled difference: 1.348e-11 nm
+Figure(649.606x248.031)
+Figure(610.236x685.039)
+Figure(393.701x291.339)
+Figure(393.701x307.087)
+Figure(688.976x511.811)
+Figure(393.701x307.087)
+Figure(688.976x559.055)
+Figure generation complete.
+amplitude.csv                                 17 rows
+amplitude_sweep_curves.csv                59,517 rows
+case1_analytical.csv                       3,501 rows
+case2_analytical.csv                       3,501 rows
+case3_analytical.csv                       3,501 rows
+damping.csv                                  300 rows
+dc_cases_curves.csv                       10,503 rows
+explicit_case_coefficients.csv                 3 rows
+force_error.csv                              501 rows
+large_amplitude_curves.csv                14,004 rows
+normalized_coefficients.csv                    9 rows
+parameters.csv                                25 rows
+perturbation_coefficients.csv              3,501 rows
+schematic_coordinates.csv                    181 rows
+supplementary_variable_stiffness.csv       3,501 rows
+table3.csv                                     3 rows
+table4.csv                                     4 rows
+All numerical verification checks passed.

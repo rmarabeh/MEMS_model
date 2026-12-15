@@ -1,0 +1,98 @@
+m
+Eq(-A*V_{dc}**2*epsilon/(2*(g_0 - y(t))**2) + k_1*y(t) + k_3*y(t)**3 + m*Derivative(y(t), (t, 2)) + (c_0 + c_1*y(t))*Derivative(y(t), t), 0)
+Eq(-A*V_{dc}**2*epsilon/(2*g_s**2) + k_1*y_s + k_3*y_s**3, 0)
+Eq(Derivative(y(t), t), Derivative(q(t), t))
+Eq(Derivative(y(t), (t, 2)), Derivative(q(t), (t, 2)))
+Eq(-A*V_{dc}**2*epsilon/(2*(g_s - q(t))**2) + k_1*(y_s + q(t)) + k_3*(y_s + q(t))**3 + m*Derivative(q(t), (t, 2)) + (c_0 + c_1*(y_s + q(t)))*Derivative(q(t), t), 0)
+Order 0: derivative, value at zero, Taylor term
+(g_s - q)**(-2) g_s**(-2) g_s**(-2)
+Order 1: derivative, value at zero, Taylor term
+2/(g_s - q)**3 2/g_s**3 2*q/g_s**3
+Order 2: derivative, value at zero, Taylor term
+6/(g_s - q)**4 6/g_s**4 3*q**2/g_s**4
+Order 3: derivative, value at zero, Taylor term
+24/(g_s - q)**5 24/g_s**5 4*q**3/g_s**5
+Eq((g_s - q)**(-2), 4*q**3/g_s**5 + 3*q**2/g_s**4 + 2*q/g_s**3 + g_s**(-2) + O(q**4))
+Eq((1 - x)**(-2), 1 + 2*x + 3*x**2 + 4*x**3 + O(x**4))
+A*V_{dc}**2*epsilon/(2*g_s**2) + A*V_{dc}**2*epsilon*q/g_s**3 + 3*A*V_{dc}**2*epsilon*q**2/(2*g_s**4) + 2*A*V_{dc}**2*epsilon*q**3/g_s**5
+k_1*y_s + k_3*q**3 + 3*k_3*q**2*y_s + k_3*y_s**3 + q*(k_1 + 3*k_3*y_s**2) c_0 + c_1*q + c_1*y_s
+(-A*V_{dc}**2*epsilon + 2*g_s**2*k_1*y_s + 2*g_s**2*k_3*y_s**3)/(2*g_s**2) + q*(-A*V_{dc}**2*epsilon + g_s**3*k_1 + 3*g_s**3*k_3*y_s**2)/g_s**3 + q**2*(-3*A*V_{dc}**2*epsilon + 6*g_s**4*k_3*y_s)/(2*g_s**4) + q**3*(-2*A*V_{dc}**2*epsilon + g_s**5*k_3)/g_s**5
+Eq((-A*V_{dc}**2*epsilon + 2*g_s**2*k_1*y_s + 2*g_s**2*k_3*y_s**3)/(2*g_s**2), 0)
+Eq(c_{0e}, c_0 + c_1*y_s)
+Eq(A_1, (-A*V_{dc}**2*epsilon + g_s**3*k_1 + 3*g_s**3*k_3*y_s**2)/g_s**3)
+Eq(A_2, (-3*A*V_{dc}**2*epsilon + 6*g_s**4*k_3*y_s)/(2*g_s**4))
+Eq(A_3, (-2*A*V_{dc}**2*epsilon + g_s**5*k_3)/g_s**5)
+Eq(A_1*q(t) + A_2*q(t)**2 + A_3*q(t)**3 + m*Derivative(q(t), (t, 2)) + (c_1*q(t) + c_{0e})*Derivative(q(t), t), 0)
+Symbolic verification residual: 0
+c_{0e} = c_{0} + c_{1} y_{s}
+A_{1} = \frac{- A V_{dc}^{2} \epsilon + g_{s}^{3} k_{1} + 3 g_{s}^{3} k_{3} y_{s}^{2}}{g_{s}^{3}}
+A_{2} = \frac{- 3 A V_{dc}^{2} \epsilon + 6 g_{s}^{4} k_{3} y_{s}}{2 g_{s}^{4}}
+A_{3} = \frac{- 2 A V_{dc}^{2} \epsilon + g_{s}^{5} k_{3}}{g_{s}^{5}}
+A_{1} q{\left(t \right)} + A_{2} q^{2}{\left(t \right)} + A_{3} q^{3}{\left(t \right)} + m \frac{d^{2}}{d t^{2}} q{\left(t \right)} + \left(c_{1} q{\left(t \right)} + c_{0e}\right) \frac{d}{d t} q{\left(t \right)} = 0
+Eq(3*F(t, q)*Derivative(F_3(t, q), q) - 3*F_1(t, q)*Derivative(F_3(t, q), t) - F_2(t, q)*Derivative(F_1(t, q), q) + 2*F_2(t, q)*Derivative(F_2(t, q), t) + 6*F_3(t, q)*Derivative(F(t, q), q) - 3*F_3(t, q)*Derivative(F_1(t, q), t) + Derivative(F_1(t, q), (q, 2)) + 3*Derivative(F_3(t, q), (t, 2)) - 2*Derivative(F_2(t, q), q, t), 0) Eq(3*F(t, q)*Derivative(F_2(t, q), q) - 6*F(t, q)*Derivative(F_3(t, q), t) - 2*F_1(t, q)*Derivative(F_1(t, q), q) + F_1(t, q)*Derivative(F_2(t, q), t) + 3*F_2(t, q)*Derivative(F(t, q), q) - 3*F_3(t, q)*Derivative(F(t, q), t) + 3*Derivative(F(t, q), (q, 2)) + Derivative(F_2(t, q), (t, 2)) - 2*Derivative(F_1(t, q), q, t), 0)
+Eq(Derivative(w(t, q), t), -F(t, q)*F_3(t, q) + r(t, q)*w(t, q) - Derivative(F_1(t, q), q)/3 + 2*Derivative(F_2(t, q), t)/3)
+Eq(Derivative(w(t, q), q), -F_1(t, q)*F_3(t, q) + F_2(t, q)*w(t, q) + F_3(t, q)*r(t, q) - w(t, q)**2 + Derivative(F_3(t, q), t))
+Eq(Derivative(r(t, q), t), F(t, q)*F_2(t, q) - F(t, q)*w(t, q) - F_1(t, q)*r(t, q) + r(t, q)**2 + Derivative(F(t, q), q))
+Eq(Derivative(r(t, q), q), F(t, q)*F_3(t, q) - r(t, q)*w(t, q) + 2*Derivative(F_1(t, q), q)/3 - Derivative(F_2(t, q), t)/3)
+-v**2*F_3(t, q) - v*(F_2(t, q) - w(t, q)) - r(t, q) 0
+-2*(-3*v**2*F_1(t, q)*F_3(t, q) + 3*v**2*F_3(t, q)*r(t, q) - 3*v**2*w(t, q)**2 + 3*v**2*Derivative(F_3(t, q), t) - 3*v*F(t, q)*F_3(t, q) - 3*v*r(t, q)*w(t, q) - v*Derivative(F_1(t, q), q) + 2*v*Derivative(F_2(t, q), t) - 3*F(t, q)*w(t, q))/3
+Eq(Derivative(S(t, q), (q, 2)), (F_2(t, q) - 2*w(t, q))*Derivative(S(t, q), q) - F_3(t, q)*Derivative(S(t, q), t))
+Eq(Derivative(S(t, q), q, t), r(t, q)*Derivative(S(t, q), q) - w(t, q)*Derivative(S(t, q), t))
+Eq(Derivative(S(t, q), (t, 2)), (-F_1(t, q) + 2*r(t, q))*Derivative(S(t, q), t) + F(t, q)*Derivative(S(t, q), q))
+0
+Eq(w_tq_minus_w_qt, -F(t, q)*Derivative(F_3(t, q), q) + F_1(t, q)*Derivative(F_3(t, q), t) + F_2(t, q)*Derivative(F_1(t, q), q)/3 - 2*F_2(t, q)*Derivative(F_2(t, q), t)/3 - 2*F_3(t, q)*Derivative(F(t, q), q) + F_3(t, q)*Derivative(F_1(t, q), t) - Derivative(F_1(t, q), (q, 2))/3 - Derivative(F_3(t, q), (t, 2)) + 2*Derivative(F_2(t, q), q, t)/3) Eq(r_tq_minus_r_qt, F(t, q)*Derivative(F_2(t, q), q) - 2*F(t, q)*Derivative(F_3(t, q), t) - 2*F_1(t, q)*Derivative(F_1(t, q), q)/3 + F_1(t, q)*Derivative(F_2(t, q), t)/3 + F_2(t, q)*Derivative(F(t, q), q) - F_3(t, q)*Derivative(F(t, q), t) + Derivative(F(t, q), (q, 2)) + Derivative(F_2(t, q), (t, 2))/3 - 2*Derivative(F_1(t, q), q, t)/3)
+0 6*A_2/m - 2*c_0e*c_1/m**2 + q*(18*A_3/m - 2*c_1**2/m**2)
+Eq(A_2, c_0e*c_1/(3*m))
+Eq(A_3, c_1**2/(9*m))
+Eq(c_1, -3*sqrt(A_3)*sqrt(m))
+Eq(c_1, 3*sqrt(A_3)*sqrt(m))
+Eq(c_0e, 3*A_2*m/c_1)
+Eq(c_0, c_0e - c_1*y_s)
+K*q + a*d*q**2 + a*v + d**2*q**3 + 3*d*q*v
+1/z q
+1/q d*q
+0
+0
+0
+0
+-d*q + v/q 0
+2*(a*d*q**3 + d**2*q**4 + 2*d*q**2*v + q**2*K(t) + v**2)/q**2
+D(t) - C(t)/q
+0 (-d*C(t) + Derivative(D(t), t))/q (-a*Derivative(C(t), t) - C(t)*K(t) - Derivative(C(t), (t, 2)))/q
+(C_1(t)*Derivative(C_2(t), t) - C_2(t)*Derivative(C_1(t), t))/q**3
+exp(-a*t)/q**3
+Eq(d*I_2(t) - C_2(t)/q, alpha*(d*I_1(t) - C_1(t)/q) + beta)
+Eq(q, (-alpha*C_1(t) + C_2(t))/(-beta + d*(-alpha*I_1(t) + I_2(t))))
+Eq(q, (-alpha*C_2(t) + C_1(t))/(-beta + d*(-alpha*I_2(t) + I_1(t))))
+(d*q(t)**2 + Derivative(q(t), t))*H(t) (d**2*q(t)**3 + 3*d*q(t)*Derivative(q(t), t) + Derivative(q(t), (t, 2)))*H(t)
+q_0 d*q_0**2 + v_0
+Eq(q(t), Z(t)/(d*Integral(Z(s), (s, 0, t)) + 1)) Eq(y(t), y_s + Z(t)/(d*Integral(Z(s), (s, 0, t)) + 1))
+Underdamped
+Eq(Z, (q_0*cos(beta*t) + (a*q_0/2 + d*q_0**2 + v_0)*sin(beta*t)/beta)*exp(-a*t/2)) Eq(H, d*(a*q_0 + d*q_0**2 + v_0 - ((a*q_0 + d*q_0**2 + v_0)*cos(beta*t) + (a*(d*q_0**2 + v_0)/2 + q_0*(a**2/4 - beta**2))*sin(beta*t)/beta)*exp(-a*t/2))/(a**2/4 + beta**2) + 1)
+Eq(q, Z/H) Eq(y, y_s + Z/H)
+Critical
+Eq(Z, (q_0 + t*(a*q_0/2 + d*q_0**2 + v_0))*exp(-a*t/2)) Eq(H, 1 + 4*d*(a*q_0 + d*q_0**2 + v_0 - (a*q_0 + d*q_0**2 + t*(a**2*q_0/4 + a*(d*q_0**2 + v_0)/2) + v_0)*exp(-a*t/2))/a**2)
+Eq(q, Z/H) Eq(y, y_s + Z/H)
+Overdamped
+Eq(Z, (q_0*cosh(beta*t) + (a*q_0/2 + d*q_0**2 + v_0)*sinh(beta*t)/beta)*exp(-a*t/2)) Eq(H, d*(a*q_0 + d*q_0**2 + v_0 - ((a*q_0 + d*q_0**2 + v_0)*cosh(beta*t) + (a*(d*q_0**2 + v_0)/2 + q_0*(a**2/4 + beta**2))*sinh(beta*t)/beta)*exp(-a*t/2))/(a**2/4 - beta**2) + 1)
+Eq(q, Z/H) Eq(y, y_s + Z/H)
+v*(-c_0 - c_1*y + c_p(y)) -m*q*(-K_0 + K(t))
+gamma*Derivative(Z(s), s) + (eta*cos(nu*s) + 1)*Z(s) + Derivative(Z(s), (s, 2))
+Eq(P_fb, -c_0*v**2 - c_1*v**2*y + v**2*c_p(y))
+delta**2*x(s)**3 + delta*gamma*x(s)**2 + 3*delta*x(s)*Derivative(x(s), s) + gamma*Derivative(x(s), s) + x(s) + Derivative(x(s), (s, 2))
+-x**4*(4*x - 5)
+Eq(gamma*Derivative(u_1(s), s) + u_1(s) + Derivative(u_1(s), (s, 2)), 0)
+Eq(delta*gamma*u_1(s)**2 + 3*delta*u_1(s)*Derivative(u_1(s), s) + gamma*Derivative(u_2(s), s) + u_2(s) + Derivative(u_2(s), (s, 2)), 0)
+Eq(delta**2*u_1(s)**3 + 2*delta*gamma*u_1(s)*u_2(s) + 3*delta*u_1(s)*Derivative(u_2(s), s) + 3*delta*u_2(s)*Derivative(u_1(s), s) + gamma*Derivative(u_3(s), s) + u_3(s) + Derivative(u_3(s), (s, 2)), 0)
+U
+-P*U + V
+P**2*U - P*V - R*U
+beta_1 = 4.730040744863; J_1 = 4.877716644162; J_2 = 0.396477920161
+Acs 1.5e-10
+I 2.8125e-23
+m 2.9099502810000002e-11
+k1 101.8591543664499
+k3 32562915527397.473
+f1 (Hz) 297767.55879241193
+-v**2*(c_0e + c_1*q)
+All symbolic identities and modal-integral checks passed.
