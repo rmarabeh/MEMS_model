@@ -1,6 +1,6 @@
 # MEMS microbeam — consolidated computational supplement
 
-**Closed-Form Solutions of a Nonlinear Cubic Model for Electrostatically Actuated Microbeams Using λ-Symmetry Linearization Criteria**
+**Computational Tools for Nonlinear Microbeam Oscillations**
 
 Raed Ali Mara'Beh and Mohammad Mara'beh
 
